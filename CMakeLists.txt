@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.18)
+project(PointCloudProcessing VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(Open3D REQUIRED)
+
+add_library(pipeline_lib STATIC
+    src/Loader.cpp
+)
+
+target_include_directories(pipeline_lib PUBLIC include)
+target_link_libraries(pipeline_lib PUBLIC Open3D::Open3D)
+
+add_executable(point_cloud_pipeline src/main.cpp)
+target_link_libraries(point_cloud_pipeline PRIVATE pipeline_lib)
