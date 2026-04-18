@@ -1,0 +1,38 @@
+{
+  "name": "PointCloudProcessing",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  // Mount the repo into /workspace
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools-extension-pack",
+        "twxs.cmake",
+        "matepek.vscode-catch2-test-adapter"
+      ],
+      "settings": {
+        "cmake.buildDirectory": "${workspaceFolder}/build",
+        "cmake.configureSettings": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "Open3D_DIR": "/opt/open3d/lib/cmake/Open3D"
+        },
+        "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+      }
+    }
+  },
+
+  "postCreateCommand": "mkdir -p /workspace/build && cd /workspace/build",
+
+  "remoteUser": "root",
+
+  "runArgs": ["--name", "point-cloud-processing-dev", 
+              "--network=host"]
+}
