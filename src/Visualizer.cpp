@@ -26,10 +26,15 @@ void Visualizer::SaveRender(
     auto& opt = vis.GetRenderOption();
 
     // Larger point size for normal visualisation
-    opt.point_size_            = 1.5;
+    opt.point_size_            = show_normals ? 3.0 : 1.5;
     opt.background_color_      = Eigen::Vector3d(0.05, 0.05, 0.05);
     opt.show_coordinate_frame_ = false;
     opt.point_show_normal_ = show_normals;
+
+    if (show_normals) 
+    {
+        opt.point_color_option_ = open3d::visualization::RenderOption::PointColorOption::Normal;
+    }
 
     vis.UpdateGeometry();
 

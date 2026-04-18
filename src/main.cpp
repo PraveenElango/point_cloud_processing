@@ -1,6 +1,7 @@
 #include "Loader.h"
 #include "Visualizer.h"
 #include "Preprocessor.h"
+#include "NormalEstimator.h"
 
 #include <open3d/Open3D.h>
 #include <filesystem>
@@ -12,6 +13,8 @@ int main(int argc, char* argv[])
 {
     // Configuration parameters
     const double kVoxelSize   = 0.05;
+    const double kNormalRadius = 0.15;
+    const int    kNormalMaxNN  = 30;
 
     // Load the point cloud
     std::cout << "[PointCloudProcessor] Loading Eagle Point Cloud." << std::endl;
@@ -32,5 +35,12 @@ int main(int argc, char* argv[])
 
     vis.SaveRender(downsampled, kRenderDir + "/01_downsampled.png", "Downsampled");
 
-    
+    // Estimate surface normals of the downsampled point cloud
+    NormalEstimator normal_estimator(kNormalRadius, kNormalMaxNN);
+    normal_estimator.EstimateNormals(downsampled);
+    std::cout << "[PointCloudProcessor] Normals computed: " << downsampled->normals_.size() << "\n";
+
+    vis.SaveRender(downsampled, kRenderDir + "/02_normals.png", "Surface Normals", true);
+
+
 }
