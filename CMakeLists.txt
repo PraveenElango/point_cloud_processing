@@ -9,6 +9,8 @@ find_package(Open3D REQUIRED)
 
 add_library(pipeline_lib STATIC
     src/Loader.cpp
+    src/Visualizer.cpp
+    src/Preprocessor.cpp
 )
 
 target_include_directories(pipeline_lib PUBLIC include)
