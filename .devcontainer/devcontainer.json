@@ -1,5 +1,5 @@
 {
-  "name": "PointCloudProcessing",
+  "name": "PointCloudProcessor",
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
