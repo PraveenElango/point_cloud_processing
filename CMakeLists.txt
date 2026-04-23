@@ -11,6 +11,8 @@ add_library(pipeline_lib STATIC
     src/Loader.cpp
     src/Visualizer.cpp
     src/Preprocessor.cpp
+    src/NormalEstimator.cpp
+    src/ClusterExtractor.cpp
 )
 
 target_include_directories(pipeline_lib PUBLIC include)

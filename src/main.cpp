@@ -42,5 +42,21 @@ int main(int argc, char* argv[])
 
     vis.SaveRender(downsampled, kRenderDir + "/02_normals.png", "Surface Normals", true);
 
+    // Perform Euclidean Clustering
+    std::cout << "[PointCloudProcessor] Running DBSCAN Clustering" << std::endl;
+    ClusterExtractor extractor(kDbscanEps, kDbscanMinPts);
+
+    auto coloured = extractor.ColorClusters(pcd);
+    std::cout << " [PointCloudProcessor] Clusters found: " << extractor.GetClusterCount() << "\n";
+    vis.SaveRender(coloured, kRenderDir + "/03_clusters_coloured.png", "Clusters");
+
+    auto clusters = extractor.ExtractClusters(pcd);
+    for (std::size_t i = 0; i < clusters.size(); ++i) 
+    {
+        const std::string fname = kRenderDir + "/cluster_" + std::to_string(i) + ".png";
+        vis.SaveRender(clusters[i], fname, "Cluster " + std::to_string(i));
+        std::cout << " [PointCloudProcessor] Cluster " << i << ": " << clusters[i]->points_.size() << " points\n";
+    }
+
 
 }

@@ -2,7 +2,7 @@
 
 #include <open3d/io/PointCloudIO.h>
 #include <stdexcept>
-
+    
 Loader::Loader(const std::string& path)
     : path_(path) {}
 
