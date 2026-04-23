@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y \
     libglu1-mesa-dev \
     libx11-dev \
     libxrandr-dev \
+    libyaml-cpp-dev \
     libxinerama-dev \
     libxcursor-dev \
     libxi-dev \

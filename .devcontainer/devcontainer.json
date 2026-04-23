@@ -29,7 +29,7 @@
     }
   },
 
-  "postCreateCommand": "mkdir -p /workspace/build && cd /workspace/build",
+  "postCreateCommand": "mkdir -p /workspace/build && cd /workspace/build && cmake .. -GNinja -DCMAKE_BUILD_TYPE=Release -DOpen3D_DIR=/opt/open3d/lib/cmake/Open3D && ninja -j$(nproc)",
 
   "remoteUser": "root",
 
